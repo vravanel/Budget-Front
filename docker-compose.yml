@@ -1,0 +1,23 @@
+services:
+  # Dev with hot-reload
+  dev:
+    build:
+      context: .
+      target: dev
+    ports:
+      - "5173:5173"
+    volumes:
+      - .:/app
+      - /app/node_modules
+    environment:
+      - NODE_ENV=development
+
+  # Production with nginx
+  prod:
+    build:
+      context: .
+      target: prod
+    ports:
+      - "80:80"
+    profiles:
+      - prod
